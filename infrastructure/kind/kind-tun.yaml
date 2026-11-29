@@ -1,0 +1,27 @@
+kind: Cluster
+apiVersion: kind.x-k8s.io/v1alpha4 
+networking:
+  disableDefaultCNI: true
+  kubeProxyMode: "none"
+
+kubeadmConfigPatches:
+  - |
+    kind: ClusterConfiguration
+    apiServer:
+      certSANs:
+        - "192.168.11.2"
+        - "192.168.14.1"
+        - "192.168.14.2"
+nodes:
+- role: control-plane
+
+- role: worker
+
+- role: worker
+  kubeadmConfigPatches:
+    - |
+      kind: JoinConfiguration
+      nodeRegistration:
+        kubeletExtraArgs:
+          node-labels: "monitoring=yesnaff"
+          register-with-taints: "monitoring=yestaint:NoSchedule"

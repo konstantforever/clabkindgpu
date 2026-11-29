@@ -1,0 +1,28 @@
+apiVersion: kubeai.org/v1
+kind: Model
+metadata:
+  name: qwen25
+  namespace: kubeai-operator
+spec:
+  features: [TextGeneration]
+  url: "hf://bartowski/Qwen2.5-3B-Instruct-GGUF"
+  engine: LlamaCpp
+  args:
+    - --model
+    - Qwen2.5-3B-Instruct-Q4_K_M.gguf
+    - --ctx-size
+    - "4096"
+    - --threads
+    - "3"
+    - --threads-batch
+    - "4"
+    - -b
+    - "512"
+    - -ub
+    - "512"
+    - --cache-type-k
+    - "q8_0"
+    - --cache-type-v
+    - "q8_0"
+  resourceProfile: cpu:1
+  minReplicas: 1
