@@ -109,7 +109,7 @@ kubectl get nodes
 
 > Note: Nodes will be in the NotReady state at this stage. This is completely expected because we haven't installed our CNI (Cilium) yet.
 
-👉 View manifest: [infrastructure/kind/clab-kind.yaml](https://github.com/konstantforever/clabkindgpu/infrastructure/kind/clab-kind.yaml)
+👉 View manifest: [infrastructure/kind/clab-kind.yaml](https://github.com/konstantforever/clabkindgpu/blob/main/infrastructure/kind/clab-kind.yaml)
 
 **3. Configure Remote GPU Connection Variables**
 
@@ -139,7 +139,7 @@ clab deploy -t clab-net.yaml
 - `tor-router`: Acts as our Top-of-Rack (ToR) BGP router powered by FRRouting (FRR). It peers directly with the KinD nodes (`tun-control-plane`, `tun-worker`, `tun-worker2`) over dedicated veth interfaces, establishing the dynamic L3 fabric.
 - `vpn-gateway`: Mounts your local SSH keys, spawns an `autossh` daemon, and sets up a point-to-point tunnel interface (`tun0`) extending directly to your remote GPU host (`VPN_IP`).  It applies TCP MSS clamping to prevent packet drops caused by tunnel MTU overhead, joining the remote GPU node directly into our cluster's internal network.
 
-👉 View manifest: [infrastructure/kind/clab-net.yaml](https://github.com/konstantforever/clabkindgpu/infrastructure/kind/clab-net.yaml)
+👉 View manifest: [infrastructure/kind/clab-net.yaml](https://github.com/konstantforever/clabkindgpu/blob/main/infrastructure/kind/clab-net.yaml)
 
 ## Step 3: Installing Gateway API & Deploying Cilium CNI
 
@@ -195,7 +195,7 @@ kubectl get nodes -o wide
 
 All KinD nodes (`tun-control-plane`, `tun-worker`, `tun-worker2`) should now transition into the `Ready` state, running pure eBPF networking without `kube-proxy`.
 
-👉 View Helm configuration: [infrastructure/cilium/helm/values.yaml](https://github.com/konstantforever/clabkindgpu/infrastructure/cilium/helm/values.yaml)
+👉 View Helm configuration: [infrastructure/cilium/helm/values.yaml](https://github.com/konstantforever/clabkindgpu/blob/main/infrastructure/cilium/helm/values.yaml)
 
 ## Step 4: Dynamic Routing with Cilium BGP Control Plane (v2 API)
 
@@ -219,7 +219,7 @@ Apply the unified BGP policy manifest:
 ```bash
 kubectl apply -f infrastructure/cilium/manifests/bgpsep.yaml
 ```
-👉 View manifest: [infrastructure/cilium/manifests/bgpsep.yaml](https://github.com/konstantforever/clabkindgpu/infrastructure/cilium/manifests/bgpsep.yaml)
+👉 View manifest: [infrastructure/cilium/manifests/bgpsep.yaml](https://github.com/konstantforever/clabkindgpu/blob/main/infrastructure/cilium/manifests/bgpsep.yaml)
 
 **2. Verify BGP Peering State**
 
@@ -289,7 +289,7 @@ Instead of installing Ansible and extra dependencies on your host machine, our v
 
 **1. The Remote Node Configuration Playbook**
 
-👉 View playbook: [infrastructure/ansible/setup_ssh.yml](https://github.com/konstantforever/clabkindgpu/infrastructure/ansible/setup_ssh.yml)
+👉 View playbook: [infrastructure/ansible/setup_ssh.yml](https://github.com/konstantforever/clabkindgpu/blob/main/infrastructure/ansible/setup_ssh.yml)
 
 **Why These Parameters Matter:**
 
