@@ -289,7 +289,7 @@ Instead of installing Ansible and extra dependencies on your host machine, our v
 
 **1. The Remote Node Configuration Playbook**
 
-👉 View playbook: [infrastructure/ansible/setup_ssh.yml](https://github.com/konstantforever/clabkindgpu/blob/main/infrastructure/ansible/setup_ssh.yml)
+👉 View playbook: [infrastructure/ansible/setup_ssh.yml](https://github.com/konstantforever/clabkindgpu/blob/main/infrastructure/kind/ansible/setup_ssh.yml)
 
 **Why These Parameters Matter:**
 
