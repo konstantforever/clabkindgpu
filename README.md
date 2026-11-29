@@ -219,7 +219,7 @@ Apply the unified BGP policy manifest:
 ```bash
 kubectl apply -f infrastructure/cilium/manifests/bgpsep.yaml
 ```
-👉 View manifest: [infrastructure/cilium/manifests/bgpsep.yaml](https://github.com/konstantforever/clabkindgpu/infrastructure/cilium/manifests/bgpsep.yaml)
+👉 View manifest: [infrastructure/cilium/manifests/bgpsep.yaml](https://github.com/konstantforever/clabkindgpu/blob/main/infrastructure/cilium/manifests/bgpsep.yaml)
 
 **2. Verify BGP Peering State**
 
@@ -289,7 +289,7 @@ Instead of installing Ansible and extra dependencies on your host machine, our v
 
 **1. The Remote Node Configuration Playbook**
 
-👉 View playbook: [infrastructure/ansible/setup_ssh.yml](https://github.com/konstantforever/clabkindgpu/infrastructure/ansible/setup_ssh.yml)
+👉 View playbook: [infrastructure/ansible/setup_ssh.yml](https://github.com/konstantforever/clabkindgpu/blob/main/infrastructure/ansible/setup_ssh.yml)
 
 **Why These Parameters Matter:**
 
