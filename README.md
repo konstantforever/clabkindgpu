@@ -195,7 +195,7 @@ kubectl get nodes -o wide
 
 All KinD nodes (`tun-control-plane`, `tun-worker`, `tun-worker2`) should now transition into the `Ready` state, running pure eBPF networking without `kube-proxy`.
 
-👉 View Helm configuration: [infrastructure/cilium/helm/values.yaml](https://github.com/konstantforever/clabkindgpu/infrastructure/cilium/helm/values.yaml)
+👉 View Helm configuration: [infrastructure/cilium/helm/values.yaml](https://github.com/konstantforever/clabkindgpu/blob/main/infrastructure/cilium/helm/values.yaml)
 
 ## Step 4: Dynamic Routing with Cilium BGP Control Plane (v2 API)
 
